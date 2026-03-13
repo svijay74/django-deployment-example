@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Vertical Navbar</title>
+    <!-- Correct Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    
+    <style>
+        /* Sidebar styling */
+        .sidebar {
+            height: 100vh;
+            width: 240px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding-top: 2rem;
+            background-color: #fff;
+            border-right: 1px solid #dee2e6;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+
+        /* Adjust main content to sit next to the sidebar */
+        .main-content {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        /* Vertical link styling */
+        .nav-link {
+            padding: 12px 25px !important;
+            font-weight: 600;
+            color: #444 !important;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: #f8f9fa;
+            color: #0d6efd !important;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .brand-section {
+            padding: 0 25px 2rem 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Vertical Sidebar -->
+    <nav class="sidebar">
+        <div class="brand-section">
+            <a class="navbar-brand fs-3 fw-bolder d-block mb-1" href="#">BRAND</a>
+            <a class="navbar-brand fs-5 text-secondary d-block" href="#">BRAND1</a>
+        </div>
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'index' %}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'basicapp:otherName' %}">Features</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container-fluid">
+            {% block body_block %}
+            <h1>Main Content</h1>
+            <p>This content is now correctly aligned to the right of the vertical sidebar.</p>
+            {% endblock body_block %}
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>
